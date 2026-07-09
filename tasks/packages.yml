@@ -197,8 +197,12 @@
   #   warn: no
   tags: glab
 
-- name: Install Infracost
-  shell: curl -fsSL https://raw.githubusercontent.com/infracost/infracost/master/scripts/install.sh | sudo sh
-  # args:
-  #   warn: no
-  tags: infrascost
+# - name: Install Infracost
+#   shell: curl -fsSL https://raw.githubusercontent.com/infracost/infracost/master/scripts/install.sh | sudo sh
+#   # args:
+#   #   warn: no
+#   tags: infrascost
+
+# Install argo-rollout CLI
+- name: Install argo-rollout CLI
+  shell: curl -LO https://github.com/argoproj/argo-rollouts/releases/latest/download/kubectl-argo-rollouts-linux-amd64
