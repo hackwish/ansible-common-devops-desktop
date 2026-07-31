@@ -93,68 +93,66 @@
   snap:
     name:
     # - bruno
-    - code
-    - codium
+    # - code
+    # - codium
     - microk8s
     - helm
     - powershell
     # - pycharm-community
-    - kontena-lens
+    # - kontena-lens
     - android-studio
-    - sublime-text
-    - sublime-merge
+    # - sublime-text
+    # - sublime-merge
     - opentofu
     classic: yes
+  # Flatpak
+  # - name: Add the flathub flatpak repository remote to the user installation
+  #   flatpak_remote:
+  #     name: flathub
+  #     state: present
+  #     flatpakrepo_url: https://dl.flathub.org/repo/flathub.flatpakrepo
+  #     method: user
 
-# Flatpak
-# - name: Add the flathub flatpak repository remote to the user installation
-#   flatpak_remote:
-#     name: flathub
-#     state: present
-#     flatpakrepo_url: https://dl.flathub.org/repo/flathub.flatpakrepo
-#     method: user
+  # - name: Install Flatpak packages
+  #   community.general.flatpak:
+  #     name: "{{ packages }}"
+  #   vars:
+  #     packages:
+  #     #       - com.getpostman.Postman
+  #     #       - com.google.AndroidStudio
+  #     #       - com.jetbrains.PyCharm-Community
+  #     #       - com.sublimemerge.App
+  #     #       - com.sublimetext.three
+  #     #       - com.visualstudio.code
+  #     #       - dev.k8slens.OpenLens
+  #     #       - io.beekeeperstudio.Studio
+  #     #       - io.dbeaver.DBeaverCommunity
+  #     #       - rest.insomnia.Insomnia
+  #     method: user
+  #INSTALL PIPS
+  # - name: Fixing packages deps
+  #   shell: pip3 install --ignore-installed pyzmq PyYAML psutil
 
-- name: Install Flatpak packages
-  community.general.flatpak:
-    name: "{{ packages }}"
-  vars:
-    packages:
-    #       - com.getpostman.Postman
-    #       - com.google.AndroidStudio
-    #       - com.jetbrains.PyCharm-Community
-    #       - com.sublimemerge.App
-    #       - com.sublimetext.three
-    #       - com.visualstudio.code
-    - dev.k8slens.OpenLens
-    #       - io.beekeeperstudio.Studio
-    #       - io.dbeaver.DBeaverCommunity
-    #       - rest.insomnia.Insomnia
-    method: user
-
-#INSTALL PIPS
-# - name: Fixing packages deps
-#   shell: pip3 install --ignore-installed pyzmq PyYAML psutil
-
-# - name: Install Python packages.
-#   pip:
-#     name: "{{ packages }}"
-#     # executable: pip3
-#   vars:
-#     packages:
-#     # - awscli
-#     # - avro-python3
-#     # - boto
-#     # - cfn-lint
-#     # - kubernetes
-#     # - locust
-#     # - pre-commit
-#     # - pyOpenSSL
-#     # - pydot
-#     # - secrets
-#     # - virtualenv
-#     - pyzmq
-#     - PyYAML
-#     state: present
+  # - name: Install Python packages.
+  #   pip:
+  #     name: "{{ packages }}"
+  #     # executable: pip3
+  #   vars:
+  #     packages:
+  #     # - awscli
+  #     # - avro-python3
+  #     # - boto
+  #     # - cfn-lint
+  #     # - kubernetes
+  #     # - locust
+  #     # - pre-commit
+  #     # - pyOpenSSL
+  #     # - pydot
+  #     # - secrets
+  #     # - virtualenv
+  #     - pyzmq
+  #     - PyYAML
+  #     state: present
 
   #INSTALL GEMS
 - name: Install RB packages rake.
@@ -183,14 +181,13 @@
     deb: https://storage.googleapis.com/minikube/releases/latest/minikube_latest_amd64.deb
   when: ansible_os_family == "Debian"
   ignore_errors: true
-
   # - name: Install a .deb package for AWS VPN Client
   # apt:
   #   deb: https://d20adtppz83p9s.cloudfront.net/GTK/latest/awsvpnclient_amd64.deb
   # when: ansible_os_family == "Debian"
   # ignore_errors: true
 
-# Install from scripts
+  # Install from scripts
 - name: Install glab
   shell: curl -s https://raw.githubusercontent.com/profclems/glab/trunk/scripts/install.sh | sudo sh
   # args:
