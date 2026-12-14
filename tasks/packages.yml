@@ -170,10 +170,10 @@
     name: fog
     state: present
 
-- name: Install RB packages capistrano.
-  gem:
-    name: capistrano
-    state: present
+# - name: Install RB packages capistrano.
+#   gem:
+#     name: capistrano
+#     state: present
 
 # Install from debs
 - name: Install a .deb package for Minikube
